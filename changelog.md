@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.7.29 - 2026-12-15
+
+- Parse long multilingual paragraphs, documents with many short paragraphs and lines with many links or styled spans faster. The parser skips unnecessary checks for math, highlighting, HTML and quoted tasks when their markers are absent.
+- Keep punctuation after bare links visible, selectable and available to copy. In `See (https://example.org/a(b)).`, the link ends at `a(b)` and the final `).` stays in the surrounding text. Escaped and entity-encoded punctuation retains its original source range.
+
+[Release notes](release-notes/0.7.29.md).
+
+## Browser 0.2.21 - 2026-12-15
+
+- Use the shared engine from native SDK 0.7.29 for faster parsing of multilingual prose, short paragraphs, styled spans and bare links.
+- Keep trailing punctuation after bare links in the surrounding text. Selection and copy preserve the original source ranges.
+- Export browser snapshots faster by writing text and source offsets directly into the JSON buffer. The format and escaping rules are unchanged.
+
+[Release notes](release-notes/browser-0.2.21.md).
+
 ## 0.7.28 - 2026-11-27
 
 - Keep bottom-line glyph descenders (`g`, `p`, `q`, `y`, parentheses, and commas) unclipped across native CoreText-painted and AppKit selectable inline surfaces at 1x and 2x scales, including multi-line paragraphs, nested lists, mixed inline-code/bold runs, and compact or tight theme line heights.
