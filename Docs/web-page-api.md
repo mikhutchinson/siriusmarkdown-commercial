@@ -4,7 +4,7 @@ A browser page hosts the SiriusMarkdown reactor in a module worker. The page sen
 
 ## Hosting and integration
 
-Browser 0.2.21 includes the shared engine from native SDK 0.7.29. The download
+Browser 0.2.23 includes the shared engine from native SDK 0.7.30. The download
 manifest records `nativeSDKVersion` and `engineSourceSHA256`; retain these with
 your runtime pin and update the complete distribution together. This includes
 composed inline highlighting, task semantics, text colors and authored style ranges. AppKit/UIKit
@@ -380,6 +380,12 @@ atomic source-backed items: source copying includes the complete Markdown
 equation and selection highlights its existing vector bounds.
 Mouse drags can start and end within an equation graphic, or extend from the
 equation into surrounding prose.
+
+When a stream adds text to a selected paragraph, the drag endpoints stay at
+their original source offsets. Select All includes newly appended paragraphs.
+Escape, a click that clears the selection, or an arrow key that collapses it
+also clears the previous copy payload. Replacing a document drops selections
+whose endpoints no longer belong to retained content.
 
 The host supplies source slices from the publication currently displayed, rather
 than from a newer editor revision. Partial text selections return authored

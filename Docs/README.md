@@ -3,7 +3,8 @@
 Start with the [package quick start](../README.md), then choose a guide:
 
 - [Browser package and playground](https://siriusmarkdown.com/docs/browser/): the
-  separate browser/WASM distribution, hosting and browser limits.
+  separate browser/WASM distribution, shared-engine version provenance, selection, copy, hosting
+  and browser limits.
 - [Installation and packaging](installation.md): binaries, platform slices and resources.
 - [Preparing documents](Document-Preparation.md): reuse, windows and cancellation.
 - [Streaming](streaming.md): append text and insert native content.
@@ -12,7 +13,7 @@ Start with the [package quick start](../README.md), then choose a guide:
 - [Document interactions](document-interactions.md): selection, Find, links, copy and export.
 - [Figures and video](media.md)
 - [Native mathematics](math.md): equation syntax, supported notation and raster resolution.
-- [Native diagrams](Native-Mermaid.md): supported families, syntax and fallbacks.
+- [Native diagrams](Native-Mermaid.md): supported families, flowchart labels and fallbacks.
 - [Compact tables and page columns](publication-layout.md): typography and explicit export layout.
 - [Quick Look](QuickLook.md): embedding a native macOS preview extension.
 - [Architecture](architecture.md): products, configuration and host responsibilities.

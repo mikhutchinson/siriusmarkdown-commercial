@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.7.30 - 2026-12-16
+
+- Click or drag at the top of a line without selecting the line above. Links and horizontally scrolling tables leave neighboring lines available for selection.
+- Extend macOS keyboard selection to both ends of long documents. Keep source lines and selected blocks accurate when scrolling, resizing or streaming.
+- Select the word under the pointer or touch, including the trailing half of its last character. Selecting just a styled word no longer copies an unmatched opening delimiter.
+- Highlight the selected glyphs in mixed-direction text and follow the correct edge when dragging past right-to-left text.
+- Clear selection when a preparation session resets, even if the next document reuses block IDs.
+
+[Release notes](release-notes/0.7.30.md).
+
+## Browser 0.2.23 - 2026-12-16
+
+- Keep both ends of a forward or backward selection in place when a stream updates the last paragraph or the reader changes width.
+- Include newly appended paragraphs in Select All. Clear the previous copy payload when Escape, a click or an arrow key clears the selection.
+- Preserve selections in relocated text and drop them when a document replacement removes the selected endpoints.
+- Keep the selected part of a diagram label when a streaming update retains the same graphic.
+
+[Release notes](release-notes/browser-0.2.23.md).
+
 ## 0.7.29 - 2026-12-15
 
 - Parse long multilingual paragraphs, documents with many short paragraphs and lines with many links or styled spans faster. The parser skips unnecessary checks for math, highlighting, HTML and quoted tasks when their markers are absent.
