@@ -7,6 +7,10 @@ replace the third-party licenses below or limit their source rights.
 
 The project relies on and credits these third-party projects:
 
+- Code language marks come from Simple Icons 14.15.0. The collection uses CC0 1.0.
+  Individual marks belong to their respective owners. The sources and terms
+  for each mark are listed in `Docs/ThirdParty/Code-Language-Marks.txt`.
+
 - `swift-markdown` by the Swift project and Apple Inc. provides the runtime Markdown parsing semantics. It is licensed under Apache License 2.0. The included parser is version 0.9.0. Its license and notice are retained at `Docs/ThirdParty/swift-markdown-LICENSE.txt` and `Docs/ThirdParty/swift-markdown-NOTICE.txt`.
 - `swift-cmark` 0.9.0 supplies the underlying cmark-gfm parser. Its licenses and notices are retained at `Docs/ThirdParty/swift-cmark-COPYING`.
 - `SwiftSoup` by Nabil Chatbi and contributors, derived from Jonathan Hedley's jsoup, provides standards-aware HTML5 tokenization and tree construction for SiriusMarkdown's sanitized native rich-content adapter. It is licensed under the MIT License. The included HTML adapter uses version 2.13.6.

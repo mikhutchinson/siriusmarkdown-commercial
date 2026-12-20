@@ -11,7 +11,7 @@ regions are reused while incoming text updates the active tail.
 ## Browser MVP
 
 [Try the interactive playground](https://siriusmarkdown.com/playground/) or
-[download browser 0.2.23](https://github.com/mikhutchinson/siriusmarkdown-commercial/releases/tag/browser-0.2.23).
+[download browser 0.2.24](https://github.com/mikhutchinson/siriusmarkdown-commercial/releases/tag/browser-0.2.24).
 The browser/WASM package is separate from the native Swift SDK below. It runs
 Markdown parsing and preparation locally in a worker, with vector equations and
 diagrams, tables, highlighted code, sanitized HTML, images and source-backed
@@ -35,7 +35,7 @@ Add the package in Xcode using its repository URL, or declare a dependency in
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/mikhutchinson/siriusmarkdown-commercial.git", from: "0.7.30")
+    .package(url: "https://github.com/mikhutchinson/siriusmarkdown-commercial.git", from: "0.7.31")
 ],
 targets: [
     .target(
@@ -48,7 +48,7 @@ targets: [
 ```
 
 The SDK is distributed as compiled XCFrameworks through Swift Package Manager.
-This repository contains the integration material for [0.7.30](release-notes/0.7.30.md).
+This repository contains the integration material for [0.7.31](release-notes/0.7.31.md).
 Public interfaces accompany each platform slice; implementation source is not
 part of this distribution. Adding a product also links and embeds its required frameworks and resources.
 
@@ -103,6 +103,19 @@ Keep configurations alive to reuse their caches. For edited or large documents,
 see [document preparation](Docs/Document-Preparation.md). Prefer the
 `preparedSnapshot:` view initializers; deprecated `snapshot:` initializers omit
 full highlighting, math rendering and inline layout preparation.
+
+## Reading and code controls
+
+The document preset uses 16-point text on 24-point lines, with a 28-point
+title and 21-point section headings. Compact chat uses a 24-point title.
+Both presets use serif quotations and 14-point table text. Wide tables scroll
+horizontally and show arrow buttons and a position indicator.
+
+Code blocks pair the language name with a bundled icon when space permits.
+In narrow columns, Copy stays visible and the More actions menu contains
+Export and Collapse or Expand. Set
+`configuration.theme.codeBlockAffordances.showsActionLabels = true`
+to request labels when the available width allows them.
 
 ## Capabilities
 

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.7.31 - 2026-12-20
+
+- Use smaller headings, more space above sections, serif quotations and lighter tables by default in document and compact chat views.
+- Align list markers with the first line of text, including inline fractions. Keep the text column steady when numbering crosses 100. Preserve bullets, numbers and tasks in mixed lists and retain ordered list starts in rich text copies.
+- Pair code languages with bundled icons. Keep Copy, Export and Collapse or Expand available in the toolbar. In narrow columns, open More actions beside Copy for the other two commands.
+- Preserve measured row heights with custom table cells. Fit short values into narrower columns and show navigation arrows and a position indicator below wide tables.
+- Typeset inline equations in HTML table headers and cells, including cells that span multiple rows or columns. Keep prices, code and escaped dollar signs literal.
+
+[Release notes](release-notes/0.7.31.md).
+
+## Browser 0.2.24 - 2026-12-20
+
+- Update the default heading sizes, section spacing, quotations and tables. Match inline table math to the cell font and keep emphasis visible when the host disables synthetic italics.
+- Align list markers with text and inline fractions. Keep ordinary list items distinct from tasks and preserve ordered list starts when copying rich text.
+- Pair language names with bundled icons and use the correct TeX and LaTeX names. Keep Copy visible alongside More actions in narrow columns. Report clipboard failures and retain source actions for unsupported diagrams.
+- Measure short table values with the active font, reuse prepared tables on resize and show navigation controls below wide tables. Fit wide display equations to the printable column while keeping them scrollable in the reader.
+- Preserve images, diagrams and link icons that finish loading while a long document mounts. Remove superseded content after streaming and show image descriptions with distinct messages for missing and unreadable pictures.
+- Typeset inline equations in HTML table cells and preserve their vector outlines in readable print. Keep section headings with the following content when space allows.
+
+[Release notes](release-notes/browser-0.2.24.md).
+
 ## 0.7.30 - 2026-12-16
 
 - Click or drag at the top of a line without selecting the line above. Links and horizontally scrolling tables leave neighboring lines available for selection.

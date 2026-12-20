@@ -4,7 +4,7 @@ A browser page hosts the SiriusMarkdown reactor in a module worker. The page sen
 
 ## Hosting and integration
 
-Browser 0.2.23 includes the shared engine from native SDK 0.7.30. The download
+Browser 0.2.24 includes the shared engine from native SDK 0.7.31. The download
 manifest records `nativeSDKVersion` and `engineSourceSHA256`; retain these with
 your runtime pin and update the complete distribution together. This includes
 composed inline highlighting, task semantics, text colors and authored style ranges. AppKit/UIKit
@@ -48,16 +48,32 @@ Manual scrolling, touch navigation or text selection stops following. Existing
 matches rebind to new text nodes without reparsing source. `clearFind()` and
 document teardown release Find's geometry observation.
 
-Apply the matching theme with `applyTheme(root, { preset, appearance })`.
-Map its returned `paragraphFontSize` and `paragraphLineHeight` to the session's
-`themeMetrics.fontSize` and `themeMetrics.lineHeight`; pass `headings` through
-with the matching font traits. The playground also supplies actual font ascent,
-descent and family for native-sized line boxes. The presets are `document`,
-`compactChat` and `gitHub`. Install the supplied document fonts before measuring
-text, and install the supplied math face before enabling prepared math. Width
-changes request `relayout` on the prepared session; they do not append or replace
-the source. The playground demonstrates the worker, font, Mermaid, resource and
-revision wiring together.
+Call `applyTheme(document.documentElement, { preset, appearance })` to apply
+`document`, `compactChat` or `gitHub`. The document preset uses 16px body text
+on a 24px line, a 28px title and 21px section headings. Compact chat starts at
+24px. Both use a bold title and semibold subheadings. Send the returned
+per-level weights to the worker so that wrapping matches the painted text.
+
+```js
+const metrics = applyTheme(document.documentElement, { preset: "document" });
+session.configure({
+  themeMetrics: {
+    preset: metrics.preset,
+    fontSize: metrics.paragraphFontSize,
+    lineHeight: metrics.paragraphLineHeight,
+    fontFamily: getComputedStyle(document.documentElement).getPropertyValue("--sm-font").trim(),
+    headings: metrics.headings,
+    codeSize: metrics.codeFontSize,
+    tablePadding: metrics.tableHorizontalPadding,
+  },
+});
+```
+
+Install the supplied fonts before measuring text and install the math face
+before enabling prepared math. The playground also supplies actual face ascent
+and descent for the body and each heading level. On width changes, request
+`relayout` on the prepared session. The playground demonstrates the worker,
+font, Mermaid, resource and revision wiring together.
 
 Inline publications preserve the shared engine's optional `textColor` as opaque
 sRGB bytes (`{ red, green, blue }`). Supported HTML accepts only literal `#RGB`
@@ -206,6 +222,16 @@ Subsequent resource completion can update its reserved presentation separately.
 
 An embedding host supplies `onFormat({ command, ranges })`, `onCodeCopy(block)`
 and `onCodeExport(block)` to implement its editing, clipboard and file actions.
+Code headers show the language name and, for recognized languages, a bundled
+icon. The icons use local PNG masks and make no network requests. If your
+content security policy blocks data images, the name still identifies the language.
+
+A code block shows Copy, Export and Collapse or Expand as icons. Below 240px
+of block width, Copy stays visible and More actions contains the other two
+commands. Return a promise from `onCodeCopy` for an asynchronous write. Return
+`false` or reject the promise if the write fails. The Copy button keeps its
+accessible name while displaying the result.
+
 Formatting controls appear when an `onFormat` handler is supplied. Formatting
 ranges use UTF-8 byte offsets into the displayed source. Validate the source
 revision before editing and preserve the editor's Undo transaction. The
@@ -341,6 +367,11 @@ Spanning cells retain their complete content in each group they intersect.
 Cells wrap at the original font size; an oversized word can break when a
 single column cannot otherwise fit. A header or complete row group that is
 taller than the printable area rejects the export with a `RangeError`.
+
+In HTML table headers and cells, write inline math as `$x^2$` or `\(x^2\)`.
+Keep both delimiters in the same text node. Equations in merged cells use
+the same vector shapes in the reader and in print. Text inside code spans
+and links stays literal.
 
 The snapshot reuses semantic inline runs, equation vectors and already-loaded
 pictures. It does not reparse source, run worker preparation, resolve resources
