@@ -4,7 +4,7 @@ A browser page hosts the SiriusMarkdown reactor in a module worker. The page sen
 
 ## Hosting and integration
 
-Browser 0.2.24 includes the shared engine from native SDK 0.7.31. The download
+Browser 0.2.25 includes the shared engine from native SDK 0.7.32. The download
 manifest records `nativeSDKVersion` and `engineSourceSHA256`; retain these with
 your runtime pin and update the complete distribution together. This includes
 composed inline highlighting, task semantics, text colors and authored style ranges. AppKit/UIKit
@@ -102,7 +102,7 @@ partial semantic copy and selection restoration after source relocation; it
 does not reparse Markdown or interpolate positions across code fences or
 entities. Missing mappings retain compatibility with earlier publications.
 
-For interactive Mermaid diagrams, import `MermaidWorkerClient` from
+For Mermaid, networks, reports and plans, import `MermaidWorkerClient` from
 `js/mermaid/worker-client.js` and present its results with `mountMermaid`:
 
 ```js
@@ -114,6 +114,14 @@ await diagrams.ready;
 const diagram = await diagrams.render(block, publication, abortSignal);
 if (diagram && diagram.status !== "cancelled") mountMermaid(slot, diagram);
 ```
+
+For `network`, `heatmap`, `waterfall`, `roadmap` and `calendar` fences, use the
+mounted viewer's `exportSVG()` to save the complete figure or `exportText()` for
+its authored records. Without a `mountDiagram` handler, the document reader
+displays the source as code. Open **Reports and plans** in the playground
+to edit examples of all four report and planning formats.
+
+The following text diagram formats apply to Mermaid.
 
 Flowchart labels such as `A[Draft; review]` keep the semicolon in the
 displayed label. Semicolons between statements still separate them.

@@ -11,7 +11,7 @@ regions are reused while incoming text updates the active tail.
 ## Browser MVP
 
 [Try the interactive playground](https://siriusmarkdown.com/playground/) or
-[download browser 0.2.24](https://github.com/mikhutchinson/siriusmarkdown-commercial/releases/tag/browser-0.2.24).
+[download browser 0.2.25](https://github.com/mikhutchinson/siriusmarkdown-commercial/releases/tag/browser-0.2.25).
 The browser/WASM package is separate from the native Swift SDK below. It runs
 Markdown parsing and preparation locally in a worker, with vector equations and
 diagrams, tables, highlighted code, sanitized HTML, images and source-backed
@@ -35,7 +35,7 @@ Add the package in Xcode using its repository URL, or declare a dependency in
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/mikhutchinson/siriusmarkdown-commercial.git", from: "0.7.31")
+    .package(url: "https://github.com/mikhutchinson/siriusmarkdown-commercial.git", from: "0.7.32")
 ],
 targets: [
     .target(
@@ -48,7 +48,7 @@ targets: [
 ```
 
 The SDK is distributed as compiled XCFrameworks through Swift Package Manager.
-This repository contains the integration material for [0.7.31](release-notes/0.7.31.md).
+This repository contains the integration material for [0.7.32](release-notes/0.7.32.md).
 Public interfaces accompany each platform slice; implementation source is not
 part of this distribution. Adding a product also links and embeds its required frameworks and resources.
 
@@ -132,6 +132,11 @@ to request labels when the available width allows them.
   Expanded viewers use the whole canvas with unfilled overlay controls. Fit shows
   the complete figure; switching Source or appearance retains pan and zoom.
   See [supported families and syntax](Docs/Native-Mermaid.md).
+- **[Reports and plans](Docs/report-diagrams.md)** use heatmaps to compare
+  values, waterfalls to reconcile totals, roadmaps to show parallel work and
+  calendars to schedule events. The same fences work in SwiftUI and the browser.
+- **[Network diagrams](Docs/network.md)** show weighted connections, pinned anchors and
+  communities. Select a node or group to explore a dense figure.
 - **Code:** language-aware highlighting with a replaceable highlighter. Unknown
   languages and unavailable backends retain plain code.
 - **HTML:** supported elements become sanitized native content. Scripts, active

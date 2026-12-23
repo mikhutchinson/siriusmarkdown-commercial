@@ -1,25 +1,25 @@
 # SiriusMarkdown for the browser
 
-Browser 0.2.24 is the SiriusMarkdown browser/WASM MVP. It is distributed
+Browser 0.2.25 is the SiriusMarkdown browser/WASM MVP. It is distributed
 separately from the native Swift XCFramework SDK in this repository.
-Both reactors include the shared engine from native SDK 0.7.31, including composed inline
+Both reactors include the shared engine from native SDK 0.7.32, including composed inline
 highlights, task semantics, text colors and exact authored style ranges. `MANIFEST.json` records
 `nativeSDKVersion` and `engineSourceSHA256` so hosts can retain the matching
 engine provenance with their complete runtime pin.
 
-- [Download browser 0.2.24](https://github.com/mikhutchinson/siriusmarkdown-commercial/releases/tag/browser-0.2.24)
+- [Download browser 0.2.25](https://github.com/mikhutchinson/siriusmarkdown-commercial/releases/tag/browser-0.2.25)
 - [Interactive playground](https://siriusmarkdown.com/playground/)
 - [Integration guide](https://siriusmarkdown.com/docs/browser/)
-- [Page and worker API](0.2.24/Browser-API.md)
-- [Runtime notices](0.2.24/NOTICE.md)
-- [Archive checksums](0.2.24/SHA256SUMS.txt)
+- [Page and worker API](0.2.25/Browser-API.md)
+- [Runtime notices](0.2.25/NOTICE.md)
+- [Archive checksums](0.2.25/SHA256SUMS.txt)
 
 Code headers show the language name and a bundled icon when space permits.
 Below 240 pixels, Copy stays visible and More actions contains Export and
 Collapse or Expand. Wide tables scroll horizontally. Use the arrows below
 a table to read the next columns or return to the first ones.
 
-Extract `SiriusMarkdown-browser-0.2.24.zip` and serve its `site/` directory over
+Extract `SiriusMarkdown-browser-0.2.25.zip` and serve its `site/` directory over
 HTTPS, or localhost for development. Keep `js`, `assets`, `dist` and `playground`
 together. Serve `.wasm` as `application/wasm`, module JavaScript as
 `text/javascript`, and fonts with appropriate font MIME types. Open the included
@@ -136,8 +136,8 @@ Preserve Commercial SDK License 1.0, prior MIT grants, third-party notices and
 font/runtime licenses. They are included in the download and retain their own
 terms. The download includes the modified ElkSwift source under
 `third-party-source/ElkSwift-WASI.tar.gz`; the release also supplies it as a
-separate `ElkSwift-WASI-0.2.24.tar.gz` asset with a source-file manifest. It is
+separate `ElkSwift-WASI-0.2.25.tar.gz` asset with a source-file manifest. It is
 available under EPL-2.0 and belongs outside the hosted `site/` directory.
 
-The [distribution manifest](0.2.24/MANIFEST.json) records every consumer-package
+The [distribution manifest](0.2.25/MANIFEST.json) records every consumer-package
 file. No engine or app Swift source is part of the browser runtime.

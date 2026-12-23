@@ -13,6 +13,8 @@ Start with the [package quick start](../README.md), then choose a guide:
 - [Document interactions](document-interactions.md): selection, Find, links, copy and export.
 - [Figures and video](media.md)
 - [Native mathematics](math.md): equation syntax, supported notation and raster resolution.
+- [Network diagrams](network.md) show weighted relationships between people, services and other groups.
+- [Reports and plans](report-diagrams.md) cover heatmaps, waterfall charts, roadmaps and calendars.
 - [Native diagrams](Native-Mermaid.md): supported families, flowchart labels and fallbacks.
 - [Compact tables and page columns](publication-layout.md): typography and explicit export layout.
 - [Quick Look](QuickLook.md): embedding a native macOS preview extension.
