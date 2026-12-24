@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.33 - 2026-12-24
+
+- On iPhone and iPad, the Close button in an expanded diagram now responds across its full 44 × 44 point frame.
+
+[Release notes](release-notes/0.7.33.md).
+
 ## 0.7.32 - 2026-12-23
 
 - Explore weighted networks with thousands of connections. Follow connections from the top and side anchors, select neighbors or groups, and export the full figure.
