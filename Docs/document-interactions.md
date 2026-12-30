@@ -4,6 +4,15 @@ SiriusMarkdown provides source-backed selection, Find, navigation and copy.
 Formatting, image editing and table actions are optional: the renderer reports
 commands while your app owns source edits, revision checks and Undo.
 
+## Link menus
+
+On iPhone and iPad, touch and hold a link in a read-only native reader.
+A secondary click also opens the link menu on Mac and iPad. Open Link uses
+the prepared destination and the same `linkAction` as a tap. Copy Link Address
+copies the destination, including a relative path or fragment, without opening it.
+A wrapped label and its icon share the same target. Holding ordinary text still
+starts selection. Denied destinations have no link actions.
+
 ## Find and fragment navigation
 
 `MarkdownDocumentView` provides native Find controls on macOS: Command-F opens
@@ -276,9 +285,9 @@ implement `MarkdownAsyncImageResolver`.
 
 The loader rejects credentials and private-network endpoints and makes anonymous
 requests. It bounds redirects, bytes, decoded dimensions and frames, concurrency,
-pending requests, time and caches. PNG, JPEG, GIF and WebP are supported subject
-to platform decoding and configured limits. Markdown and sanitized HTML images
-share this authorization path.
+pending requests, time and caches. PNG, JPEG, GIF and WebP can load directly.
+The same authorization path handles [animated images and static SVG and PDF
+previews](media.md) in both Markdown and sanitized HTML image elements.
 
 Image completion refreshes affected prepared blocks. Resetting or releasing the
 session cancels pending work; stale results cannot update a replacement document.

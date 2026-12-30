@@ -46,6 +46,9 @@ It also supports:
 - `\dfrac`, `\tfrac`, `\dbinom` and `\tbinom` for explicit display or text style.
 - `\cfrac` for continued fractions with display-style components.
 - `\phantom` for invisible spacing and `\boldsymbol` for bold italic variables.
+- `\boxed{…}` for a box around an expression. A single backslash followed
+  by a line ending or tab gives the same spacing as a backslash followed by
+  a space. Use `\\` for a new row in an aligned equation or matrix.
 - `\operatorname` and `\operatorname*` for named operators and display limits.
 - `\not` for native slash overlays, including `\not{D}`, `\not=` and `\not\in`.
 - `\lvert`, `\rvert`, `\lVert` and `\rVert` for opening and closing vertical

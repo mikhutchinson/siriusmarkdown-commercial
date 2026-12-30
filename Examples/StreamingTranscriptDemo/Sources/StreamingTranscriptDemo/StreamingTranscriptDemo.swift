@@ -630,7 +630,7 @@ private struct StreamingCase: Identifiable, Hashable {
             systemImage: "lock.shield",
             steps: [
                 .append("Links stay policy-controlled while content streams:\n\n"),
-                .append("- [Safe link](https://example.com)\n"),
+                .append("- [Safe link](https://example.com) — hold or secondary-click to open or copy its address.\n"),
                 .append("- [Blocked JavaScript](javascript:alert('blocked'))\n"),
                 .append("- Remote images load through the bounded loader unless the host opts out: ![architecture diagram](https://example.com/architecture.png)\n\n"),
                 .append("$$\n"),
@@ -650,6 +650,8 @@ private struct StreamingCase: Identifiable, Hashable {
             steps: [
                 .append("The first paragraph starts with [release notes][release-ref] before the destination exists.\n\n"),
                 .append("While that label is unresolved, the region should remain the mutable tail instead of sealing into the wrong semantics.\n\n"),
+                .append("## A result before the definition\n\n$$\n\\boxed{a + b,\\"),
+                .append("\na \\ge 0}\n$$\n\n"),
                 .append("[release-ref]: https://example.com/siriusmarkdown/releases/current\n\n"),
                 .append("A later paragraph can reuse [release notes][release-ref] after the definition has already sealed.\n\n"),
                 .append("[docs-ref]: https://example.com/siriusmarkdown/docs\n\n"),

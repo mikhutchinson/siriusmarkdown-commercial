@@ -146,14 +146,15 @@ Requests begin for prepared viewport sections and are cancelled when those
 sections leave the view. HTML passes through native
 sanitization; scripts, active embeds and arbitrary CSS do not execute.
 
-Document-relative raster images load during preparation when sandbox access
+Document-relative images load during preparation when sandbox access
 permits. `DefaultMarkdownImageResolver(documentURL:)` combines this local path
 with the default remote loader. The resolver uses the canonical host directory
 when it is available. Referenced paths must stay relative and cannot contain
 URL schemes, parent traversal or symlinks.
 
-Accepted images are single-frame PNG, JPEG, GIF and TIFF, subject to all of these
-limits: 8 MiB encoded size, 12,000 pixels per axis, and 50,000,000 total pixels.
+Local images can be PNG, JPEG, GIF, WebP or TIFF. The default limits are 8 MiB
+of encoded data, 12,000 pixels per axis and 50 million pixels. Animated images
+and static SVG and PDF previews have [additional bounds](media.md).
 The cache holds at most eight entries and 8 MiB of encoded data. Eviction allows
 other images to load; it does not cap the document's total image count or decoded
 memory.

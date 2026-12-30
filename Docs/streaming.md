@@ -87,6 +87,22 @@ editing keeps complete input geometry. For custom styles whose own state must
 stay mounted offscreen, apply `.offscreenContent(.retained)`. The default
 automatic lifecycle is unchanged on other platforms.
 
+## Locate a pause
+
+For a session fed by `append(_:)`, record signposts in Instruments and
+filter by subsystem `SiriusMarkdown` and category `Streaming`. Group events
+by signpost ID to follow one session. Each event reports the revision and
+UTF-8 byte count without recording document text.
+
+- `Append` marks incoming text. `Finish` and `Reset` mark document transitions.
+- `Batch` marks work taken from the queue. One batch can include several appends.
+- `Prepared` marks worker completion. Compare its time with `Batch` for the same revision.
+- `Published` marks delivery of the prepared presentation on the main actor.
+
+If `Append` stops, check the caller's delivery of new text. If byte counts
+keep advancing through `Published` while the display stays still, check the
+host's layout and scrolling. The signposts end before screen presentation.
+
 ## Incomplete input
 
 The tail can change structure while it is incomplete. An open code fence,

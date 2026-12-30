@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.35 - 2026-12-30
+
+- A single backslash before a line break or tab now adds a space in an equation. Wrapped expressions such as `\boxed{…}` keep their mathematical formatting.
+- When a link definition arrives or a stream finishes, the renderer reuses completed display equations even if they outnumber the cache entries.
+- Ordered lists with a fixed marker width reuse earlier rows when the next number gains a digit.
+- In Instruments, the `SiriusMarkdown` subsystem's `Streaming` category shows when text arrives, preparation finishes and the app receives a new presentation. Events record revision numbers and byte counts without document text.
+- Streaming tables reuse checked rows and separators when appending to a grid without merged cells. Adding or removing a merge updates cell positions, row heights and borders.
+- Long-press a link on iPhone or iPad, or use a secondary click, to open it or copy its address. The menu uses the same destination and Open Link action as a normal tap.
+- Markdown images can display static SVG drawings and the first page of a PDF. The native renderer creates bounded previews from authorized files and public HTTPS responses.
+- Animated GIF, APNG and WebP images play with their frame timing where ImageIO can decode them. Reduce Motion shows a still frame. Apps can also disable playback with `.markdownImageAnimationEnabled(false)`.
+
 ## 0.7.33 - 2026-12-24
 
 - On iPhone and iPad, the Close button in an expanded diagram now responds across its full 44 × 44 point frame.

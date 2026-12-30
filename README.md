@@ -35,7 +35,7 @@ Add the package in Xcode using its repository URL, or declare a dependency in
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/mikhutchinson/siriusmarkdown-commercial.git", from: "0.7.33")
+    .package(url: "https://github.com/mikhutchinson/siriusmarkdown-commercial.git", from: "0.7.35")
 ],
 targets: [
     .target(
@@ -48,7 +48,7 @@ targets: [
 ```
 
 The SDK is distributed as compiled XCFrameworks through Swift Package Manager.
-This repository contains the integration material for [0.7.33](release-notes/0.7.33.md).
+This repository contains the integration material for [0.7.35](release-notes/0.7.35.md).
 Public interfaces accompany each platform slice; implementation source is not
 part of this distribution. Adding a product also links and embeds its required frameworks and resources.
 
@@ -141,8 +141,9 @@ to request labels when the available width allows them.
   languages and unavailable backends retain plain code.
 - **HTML:** supported elements become sanitized native content. Scripts, active
   embeds and arbitrary CSS do not execute.
-- **Links and images:** native link symbols and optional public-site icons;
-  bounded, anonymous public-HTTPS image loading. Hosts control policies and
+- **[Links and images](Docs/media.md)** support native Open Link and Copy Link Address
+  actions, optional site icons, animated images, static SVG and first-page PDF previews.
+  Public HTTPS requests are anonymous and bounded. Hosts control policies and
   supply access to document-relative files.
 - **Interaction:** selection, exact Markdown and rich clipboard copy, Find,
   heading navigation, and optional formatting, image and table commands.
