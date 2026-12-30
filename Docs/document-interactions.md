@@ -10,8 +10,9 @@ On iPhone and iPad, touch and hold a link in a read-only native reader.
 A secondary click also opens the link menu on Mac and iPad. Open Link uses
 the prepared destination and the same `linkAction` as a tap. Copy Link Address
 copies the destination, including a relative path or fragment, without opening it.
-A wrapped label and its icon share the same target. Holding ordinary text still
-starts selection. Denied destinations have no link actions.
+A wrapped label and its icon share the same target. The link stays in place
+while the menu is open, with the surrounding text still visible. Holding
+ordinary text starts selection. Denied destinations have no link actions.
 
 ## Find and fragment navigation
 

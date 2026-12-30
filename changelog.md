@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.36 - 2026-12-30
+
+- On iPhone and iPad, touching and holding a link now keeps the link and its paragraph in place. The menu no longer lifts clipped words or covers nearby text with an enlarged copy of the link.
+
 ## 0.7.35 - 2026-12-30
 
 - A single backslash before a line break or tab now adds a space in an equation. Wrapped expressions such as `\boxed{…}` keep their mathematical formatting.
